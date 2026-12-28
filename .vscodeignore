@@ -1,0 +1,5 @@
+.git/**
+AGENTS.md
+SPECIFICATION.md
+test/**
+*.vsix

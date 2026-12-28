@@ -1,0 +1,43 @@
+{
+  "name": "latex-command-jumper",
+  "displayName": "LaTeX Command Jumper",
+  "description": "Jump between LaTeX command starts in Visual Studio Code.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1taroh/vscode-latex-command-jumper.git"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "latexCommandJumper.jumpLeft",
+        "title": "LaTeX Command Jumper: Jump Left"
+      },
+      {
+        "command": "latexCommandJumper.jumpRight",
+        "title": "LaTeX Command Jumper: Jump Right"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "latexCommandJumper.jumpLeft",
+        "key": "alt+left",
+        "when": "editorTextFocus && editorLangId == latex"
+      },
+      {
+        "command": "latexCommandJumper.jumpRight",
+        "key": "alt+right",
+        "when": "editorTextFocus && editorLangId == latex"
+      }
+    ]
+  }
+}

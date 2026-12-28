@@ -1,24 +1,21 @@
-# vscode-latex-command-jumper
-Jump between LaTeX control sequences in Visual Studio Code.
+# LaTeX Command Jumper
 
-## LaTeX Command Jumper
+A lightweight Visual Studio Code extension that moves the cursor directly to the starts of LaTeX commands. It runs on demand and has no runtime dependencies or telemetry.
 
-A lightweight VS Code extension that moves the cursor directly to the starts of LaTeX commands. It is designed to complement native word movement and independent bracket navigation, not to replace them.
-
-**Status:** planned v0.1.0; implementation is not yet included in this repository.
-
-### Planned shortcuts
+## Shortcuts
 
 | Shortcut (Windows) | Action |
 | --- | --- |
 | Alt+Left | Jump to the previous LaTeX command start |
 | Alt+Right | Jump to the next LaTeX command start |
 
-Both move to the position immediately before a backslash. A double backslash (`\\`) is treated as one unit for navigation. These shortcuts are scoped to LaTeX files and will be included in the extension itself.
+The shortcuts apply when the editor has focus and the language mode is LaTeX (`latex`). You can change them in VS Code's Keyboard Shortcuts editor. On Windows they take precedence over the default history shortcuts in LaTeX editors.
 
-### Example
+Each cursor moves to the nearest command start strictly in the chosen direction, across lines if needed. A jump lands immediately before the backslash. A double backslash (`\\`) counts as one stop, and a trailing single backslash also counts. A selection jumps from its left edge when moving left and its right edge when moving right. It collapses on success. Each cursor or selection stays in place if there is no target in that direction.
 
-`¦` indicates a jump target (not actual source text):
+## Example
+
+Here `¦` marks a jump target.
 
 ```latex
 ¦\bm{A} + ¦\alpha + ¦\mathcal{L}_{12}
@@ -26,14 +23,41 @@ Both move to the position immediately before a backslash. A double backslash (`\
 ¦\\
 ```
 
-### Design goals
+## Migrating from the Select By prototype
 
-- Small, readable implementation with no runtime dependencies.
-- No network access, telemetry, macro expansion, or external parser.
-- Default shortcuts bundled with the extension; no separate settings required.
-- Compatible with standard VS Code word movement and optional bracket navigation extensions.
+Remove the two custom Alt+Left and Alt+Right shortcuts that invoke `moveby.regex`. User shortcuts take precedence over extension defaults. You can keep Select By installed for other commands.
 
-See [SPECIFICATION.md](SPECIFICATION.md) for detailed behavior, constraints, acceptance tests, and migration from the Select By prototype.
+## Package and install locally
+
+Use VS Code 1.74 or later. From the repository root, run the following commands with Node.js and npm available.
+
+```sh
+npx @vscode/vsce package --no-dependencies
+code --install-extension latex-command-jumper-0.1.0.vsix
+```
+
+You can also choose **Extensions: Install from VSIX...** in the Command Palette and select the generated file.
+
+## Test
+
+Run the automated tests from the repository root with Node.js 22 or later.
+
+```sh
+node --test
+```
+
+To start an Extension Development Host from source, run `code --extensionDevelopmentPath="$PWD"` from the repository root in PowerShell. Open a `.tex` file and confirm the status bar shows LaTeX. Use the example above with the `¦` markers removed.
+
+### v0.1.0 verification
+
+The following checks passed in an isolated Extension Development Host on Windows with VS Code 1.151.1.
+
+- The `.tex` file opened in LaTeX mode. Alt+Left and Alt+Right moved to command starts, including across lines, with neither Select By nor Bracket Jumper loaded.
+- Ctrl+Left and Ctrl+Right retained standard word movement in LaTeX.
+- Alt+Left and Alt+Right retained editor history navigation from a Plain Text editor.
+- With Bracket Jumper 1.1.8 loaded alongside LaTeX Command Jumper as a development extension, Ctrl+Alt+Left and Ctrl+Alt+Right moved between brackets, and Alt+Left and Alt+Right continued to move between command starts.
+
+The VSIX installed successfully via the VS Code CLI into a separate temporary profile and was listed as `local.latex-command-jumper@0.1.0`.
 
 ## License
 
